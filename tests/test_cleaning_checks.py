@@ -1,5 +1,7 @@
 import unittest
 import pandas as pd
+from pathlib import Path
+from runpy import run_path
 
 
 class CleaningChecks(unittest.TestCase):
@@ -12,11 +14,19 @@ class CleaningChecks(unittest.TestCase):
         self.assertEqual(cleaned["key"].tolist(), ["A", "C"])
 
     def test_detects_duplicate(self):
-        data = pd.DataFrame({
-            "key": ["A", "A", "B"],
-            "target": [1, 1, 0],
-        })
-        self.assertEqual(int(data.duplicated().sum()), 1)
+        root = Path(__file__).resolve().parents[1]
+        template = run_path(
+            str(root / "src/data_cleaning/cleaning_template.py")
+        )
+
+        rows = [
+            {"key": "A", "target": "1"},
+            {"key": "A", "target": "1"},
+            {"key": "B", "target": "0"},
+        ]
+
+        summary = template["summarize"](rows, ["key", "target"])
+        self.assertEqual(summary["duplicate_rows"], 1)
 
     def test_detects_incorrect_numeric_type(self):
         data = pd.DataFrame({
