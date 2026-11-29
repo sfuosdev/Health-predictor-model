@@ -1,0 +1,13 @@
+{
+  "Age_years": 50.0,
+  "Alcohol": 0,
+  "Cholesterol": 1,
+  "Glucose": 1,
+  "Height": 168,
+  "Physical_Activity": 1,
+  "Sex": 2,
+  "Smoking": 0,
+  "Weight": 62.0,
+  "ap_hi": 110,
+  "ap_lo": 80
+}

@@ -1,0 +1,48 @@
+{
+  "class_counts_by_assignment": {
+    "test": {
+      "0": 6942,
+      "1": 6798
+    },
+    "training": {
+      "0": 24293,
+      "1": 23791
+    },
+    "validation": {
+      "0": 3471,
+      "1": 3399
+    }
+  },
+  "excluded_rows": 1306,
+  "exclusion_reason_counts": {
+    "bp_over_1000_review_rule": 279,
+    "duplicate_non_id_record": 24,
+    "nonpositive_ap_hi": 7,
+    "nonpositive_ap_lo": 22,
+    "systolic_not_above_diastolic": 1236
+  },
+  "input_sha256": "21a705d23381b0dfd6a6416da701b490744f1fc3b47e9ff3db3968c420ffa10c",
+  "limitations": [
+    "No verified patient identifier or visit timestamps supplied. Matching feature profiles are grouped as a proxy; unseen repeat patients cannot be ruled out.",
+    "Source release version and official split not verified; SHA-256 pins uploaded bytes.",
+    "Positive extreme measurements require team review. Draft exclusion rules are not clinical thresholds."
+  ],
+  "raw_rows": 70000,
+  "requested_proportions": {
+    "test": 0.2,
+    "training": 0.7,
+    "validation": 0.1
+  },
+  "retained_rows": 68694,
+  "review_flags_retained": {
+    "height_outside_120_220": 51,
+    "weight_outside_30_250": 6
+  },
+  "seed": 42,
+  "source_class_counts": {
+    "0": 35021,
+    "1": 34979
+  },
+  "split_version": "cardio-v1-seed42",
+  "status": "draft for team review"
+}
