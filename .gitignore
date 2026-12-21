@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# From logistic regression venv
+.venv/
+__pycache__/
+*.pyc
