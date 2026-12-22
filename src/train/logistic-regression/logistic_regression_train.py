@@ -118,7 +118,7 @@ scorecard = {
     "class_labels": model.classes_.tolist(),
     "macro_f1": float(macro_f1),
     "confusion_matrix": cm.tolist(),
-    "reproduction_command": "python train_logistic_regression.py"
+    "reproduction_command": "python logistic_regression_train.py"
 }
 
 with open("results/logistic_regression/validation.json", "w") as f:
