@@ -1,0 +1,41 @@
+{
+    "dataset": "C:\\Users\\HC\\Desktop\\Work\\os-dev-club\\Health-predictor-model\\data\\processed\\hendrick-custodio\\cleaned_dataset.csv",
+    "schema_version": "cardio_11_features_v1",
+    "feature_columns": [
+        "age_years",
+        "height",
+        "weight",
+        "ap_hi",
+        "ap_lo",
+        "sex",
+        "cholesterol",
+        "glucose",
+        "smoking",
+        "alcohol",
+        "physical_activity"
+    ],
+    "split_version": "local_70_10_20_dry_run",
+    "is_dry_run": true,
+    "unexpected_enum_values": {},
+    "split_counts": {
+        "train": 48997,
+        "val": 6999,
+        "test": 14000
+    },
+    "class_labels": [
+        0,
+        1
+    ],
+    "macro_f1": 0.7273157100390998,
+    "confusion_matrix": [
+        [
+            2753,
+            749
+        ],
+        [
+            1153,
+            2344
+        ]
+    ],
+    "reproduction_command": "python src\\train\\logistic-regression\\logistic_regression_train.py"
+}
