@@ -171,11 +171,12 @@ def main() -> None:
     dry_run_path = RESULTS_DIR / "dry_run_test.json"
     joblib.dump(model, model_path)
 
-    script_rel = Path(__file__).resolve().relative_to(PROJECT_ROOT)
+    script_rel = Path(__file__).resolve().relative_to(PROJECT_ROOT).as_posix()
+    dataset_rel = DATA_PATH.relative_to(PROJECT_ROOT).as_posix()
     repro_cmd = f"python {script_rel}"
 
     scorecard = {
-        "dataset": str(DATA_PATH),
+        "dataset": dataset_rel,
         "schema_version": "cardio_11_features_v1",
         "feature_columns": FEATURE_COLUMNS,
         "split_version": split_version,
@@ -194,7 +195,7 @@ def main() -> None:
     scorecard_path.write_text(json.dumps(scorecard, indent=4))
 
     dry_run_report = {
-        "dataset": str(DATA_PATH),
+        "dataset": dataset_rel,
         "schema_version": "cardio_11_features_v1",
         "split_version": split_version,
         "evaluation_split": "test_dry_run_only",
