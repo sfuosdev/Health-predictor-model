@@ -78,7 +78,7 @@ def make_manifest(data, seed=42):
     assignment = np.where(folds < 2, 'test', np.where(folds == 2, 'validation', 'training'))
     manifest = pd.DataFrame({'record_key': 'cardio-' + data.id,
                              'group_key': groups, 'partition': np.where(folds < 2, 'test', 'development'),
-                             'assignment': assignment, 'split_version': 'cardio-v1-seed42'})
+                             'assignment': assignment, 'split_version': f'cardio-v1-seed{seed}'})
     if manifest.record_key.duplicated().any() or manifest.groupby('group_key').assignment.nunique().max() != 1:
         raise ValueError('Split keys/groups are inconsistent.')
     return manifest

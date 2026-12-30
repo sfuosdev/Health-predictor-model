@@ -11,6 +11,17 @@ class PreparationTests(unittest.TestCase):
         for i in range(60):
             rows.append([str(i), str(15000+i), '1', '165', '65', '120', '80', '1', '1', '0', '0', '1', str(i%2)])
         return pd.DataFrame(rows, columns=MODULE['RAW'], dtype='string')
+    
+    def test_split_version_matches_seed(self):
+        cleaned, _ = MODULE["clean_rows"](self.fixture())
+
+        for seed in [42, 7]:
+            with self.subTest(seed=seed):
+                manifest = MODULE["make_manifest"](cleaned, seed=seed)
+                self.assertEqual(
+                    manifest["split_version"].unique().tolist(),
+                    [f"cardio-v1-seed{seed}"],
+                )
 
     def test_missing_target_invalid_type_and_duplicate_audited(self):
         raw = self.fixture()
