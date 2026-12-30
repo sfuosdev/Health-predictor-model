@@ -1,4 +1,4 @@
-record_key,assignment,Age_years,Sex,Height,Weight,ap_hi,ap_lo,Cholesterol,Glucose,Smoking,Alcohol,Physical_Activity,cardio
+record_key,assignment,age_years,sex,height,weight,ap_hi,ap_lo,cholesterol,glucose,smoking,alcohol,physical_activity,cardio
 cardio-0,training,50.3572895277,2,168,62,110,80,1,1,0,0,1,0
 cardio-1,training,55.3812457221,1,156,85,140,90,3,1,0,0,1,1
 cardio-100,training,60.052019165,1,157,77,140,90,1,1,0,0,1,1

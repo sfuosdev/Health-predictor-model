@@ -13,10 +13,10 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 RAW = ['id', 'age', 'gender', 'height', 'weight', 'ap_hi', 'ap_lo',
        'cholesterol', 'gluc', 'smoke', 'alco', 'active', 'cardio']
-FEATURES = ['Age_years', 'Sex', 'Height', 'Weight', 'ap_hi', 'ap_lo',
-            'Cholesterol', 'Glucose', 'Smoking', 'Alcohol', 'Physical_Activity']
+FEATURES = ['age_years', 'sex', 'height', 'weight', 'ap_hi', 'ap_lo',
+            'cholesterol', 'glucose', 'smoking', 'alcohol', 'physical_activity']
 RENAME = dict(zip(['gender', 'height', 'weight', 'cholesterol', 'gluc', 'smoke', 'alco', 'active'],
-                  ['Sex', 'Height', 'Weight', 'Cholesterol', 'Glucose', 'Smoking', 'Alcohol', 'Physical_Activity']))
+                  ['sex', 'height', 'weight', 'cholesterol', 'glucose', 'smoking', 'alcohol', 'physical_activity']))
 CODES = {'gender': [1, 2], 'cholesterol': [1, 2, 3], 'gluc': [1, 2, 3],
          'smoke': [0, 1], 'alco': [0, 1], 'active': [0, 1], 'cardio': [0, 1]}
 INTEGER = ['age', 'gender', 'height', 'ap_hi', 'ap_lo', 'cholesterol', 'gluc', 'smoke', 'alco', 'active', 'cardio']
@@ -95,12 +95,12 @@ def prepare(source, destination):
     cleaned, audit = clean_rows(raw)
     manifest = make_manifest(cleaned)
     model = cleaned.rename(columns=RENAME).copy()
-    model['Age_years'] = model.age / 365.25
+    model['age_years'] = model.age / 365.25
     model = model[FEATURES + ['cardio']]
     model.insert(0, 'record_key', manifest.record_key)
     model.insert(1, 'assignment', manifest.assignment)
     for col in FEATURES + ['cardio']:
-        if col not in ['Age_years', 'Weight']:
+        if col not in ['age_years', 'weight']:
             model[col] = model[col].astype('int64')
     destination.mkdir(parents=True, exist_ok=True)
     # An established manifest is authoritative; abort rather than silently reassigning.
@@ -127,15 +127,15 @@ def prepare(source, destination):
                               'Positive extreme measurements require team review. Draft exclusion rules are not clinical thresholds.']}
     properties = {}
     for field in FEATURES:
-        props = {'type': 'number' if field in ['Age_years', 'Weight'] else 'integer'}
+        props = {'type': 'number' if field in ['age_years', 'weight'] else 'integer'}
         properties[field] = props
-    for field, codes in {'Sex':[1,2], 'Cholesterol':[1,2,3], 'Glucose':[1,2,3], 'Smoking':[0,1], 'Alcohol':[0,1], 'Physical_Activity':[0,1]}.items():
+    for field, codes in {'sex':[1,2], 'cholesterol':[1,2,3], 'glucose':[1,2,3], 'smoking':[0,1], 'alcohol':[0,1], 'physical_activity':[0,1]}.items():
         properties[field]['enum'] = codes
-    for field in ['Age_years', 'Height', 'Weight', 'ap_hi', 'ap_lo']:
+    for field in ['age_years', 'height', 'weight', 'ap_hi', 'ap_lo']:
         properties[field]['exclusiveMinimum'] = 0
     for field in ['ap_hi', 'ap_lo']:
         properties[field]['maximum'] = 1000
-    for field, desc in {'Age_years':'Source age in days divided by 365.25; retain fractional years.', 'Height':'Centimetres.', 'Weight':'Kilograms.', 'ap_hi':'Systolic pressure, mmHg. Must exceed ap_lo; enforce in application.', 'ap_lo':'Diastolic pressure, mmHg. Must be below ap_hi.', 'Sex':'Original gender code preserved; confirm code meanings with source.', 'Cholesterol':'Original ordinal code 1, 2 or 3.', 'Glucose':'Original ordinal code 1, 2 or 3.'}.items():
+    for field, desc in {'age_years':'Source age in days divided by 365.25; retain fractional years.', 'height':'Centimetres.', 'weight':'Kilograms.', 'ap_hi':'Systolic pressure, mmHg. Must exceed ap_lo; enforce in application.', 'ap_lo':'Diastolic pressure, mmHg. Must be below ap_hi.', 'sex':'Original gender code preserved; confirm code meanings with source.', 'cholesterol':'Original ordinal code 1, 2 or 3.', 'glucose':'Original ordinal code 1, 2 or 3.'}.items():
         properties[field]['description'] = desc
     schema = {'$schema':'https://json-schema.org/draft/2020-12/schema', 'title':'Cardio prediction inputs — draft v1',
               'type':'object', 'additionalProperties':False, 'required':FEATURES, 'properties':properties}
