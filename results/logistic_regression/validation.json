@@ -1,5 +1,5 @@
 {
-    "dataset": "C:\\Users\\HC\\Desktop\\Work\\os-dev-club\\Health-predictor-model\\data\\processed\\hendrick-custodio\\cleaned_dataset.csv",
+    "dataset": "data/processed/hendrick-custodio/cleaned_dataset.csv",
     "schema_version": "cardio_11_features_v1",
     "feature_columns": [
         "age_years",
@@ -37,5 +37,5 @@
             2344
         ]
     ],
-    "reproduction_command": "python src\\train\\logistic-regression\\logistic_regression_train.py"
+    "reproduction_command": "python src/train/logistic-regression/logistic_regression_train.py"
 }
