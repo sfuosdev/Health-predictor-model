@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "age_years": {
+      "description": "Source age in days divided by 365.25; retain fractional years.",
+      "exclusiveMinimum": 0,
+      "type": "number"
+    },
+    "alcohol": {
+      "enum": [
+        0,
+        1
+      ],
+      "type": "integer"
+    },
+    "ap_hi": {
+      "description": "Systolic pressure, mmHg. Must exceed ap_lo; enforce in application.",
+      "exclusiveMinimum": 0,
+      "maximum": 1000,
+      "type": "integer"
+    },
+    "ap_lo": {
+      "description": "Diastolic pressure, mmHg. Must be below ap_hi.",
+      "exclusiveMinimum": 0,
+      "maximum": 1000,
+      "type": "integer"
+    },
+    "cholesterol": {
+      "description": "Original ordinal code 1, 2 or 3.",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "type": "integer"
+    },
+    "glucose": {
+      "description": "Original ordinal code 1, 2 or 3.",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "type": "integer"
+    },
+    "height": {
+      "description": "Centimetres.",
+      "exclusiveMinimum": 0,
+      "type": "integer"
+    },
+    "physical_activity": {
+      "enum": [
+        0,
+        1
+      ],
+      "type": "integer"
+    },
+    "sex": {
+      "description": "Original gender code preserved; confirm code meanings with source.",
+      "enum": [
+        1,
+        2
+      ],
+      "type": "integer"
+    },
+    "smoking": {
+      "enum": [
+        0,
+        1
+      ],
+      "type": "integer"
+    },
+    "weight": {
+      "description": "Kilograms.",
+      "exclusiveMinimum": 0,
+      "type": "number"
+    }
+  },
+  "required": [
+    "age_years",
+    "sex",
+    "height",
+    "weight",
+    "ap_hi",
+    "ap_lo",
+    "cholesterol",
+    "glucose",
+    "smoking",
+    "alcohol",
+    "physical_activity"
+  ],
+  "title": "Cardio prediction inputs \u2014 draft v1",
+  "type": "object"
+}
