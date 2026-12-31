@@ -1,0 +1,25 @@
+{
+    "dataset": "data/processed/hendrick-custodio/cleaned_dataset.csv",
+    "schema_version": "cardio_11_features_v1",
+    "split_version": "local_70_10_20_dry_run",
+    "evaluation_split": "test_dry_run_only",
+    "note": "Logged separately from validation.json; do not use for model selection.",
+    "unexpected_enum_values": {},
+    "test_rows": 14000,
+    "class_labels": [
+        0,
+        1
+    ],
+    "test_macro_f1": 0.7269065043989557,
+    "test_confusion_matrix": [
+        [
+            5508,
+            1496
+        ],
+        [
+            2314,
+            4682
+        ]
+    ],
+    "reproduction_command": "python src/train/logistic-regression/logistic_regression_train.py"
+}
